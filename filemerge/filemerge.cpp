@@ -8,33 +8,37 @@ int main() {
     ifstream input2("file2.txt");
     ofstream output("output.txt");
 
+    if (!input1 || !input2 || !output) {
+        cerr << "Error: Unable to open one or more files." << endl;
+        return 1;
+    }
+
     string line1, line2;
+    bool hasLine1 = static_cast<bool>(getline(input1, line1));
+    bool hasLine2 = static_cast<bool>(getline(input2, line2));
 
-    getline(input1, line1);
-    getline(input2, line2);
-
-    while (!input1.eof() && !input2.eof()) {
+    while (hasLine1 && hasLine2) {
         string key1 = line1.substr(0, line1.find(' ')); 
         string key2 = line2.substr(0, line2.find(' '));
 
         if (key1 < key2) {
             output << line1 << endl;
-            getline(input1, line1);
+            hasLine1 = static_cast<bool>(getline(input1, line1));
         }
         else {
             output << line2 << endl;
-            getline(input2, line2);
+            hasLine2 = static_cast<bool>(getline(input2, line2));
         }
     }
 
-    while (!input1.eof()) {
+    while (hasLine1) {
         output << line1 << endl;
-        getline(input1, line1);
+        hasLine1 = static_cast<bool>(getline(input1, line1));
     }
 
-    while (!input2.eof()) {
+    while (hasLine2) {
         output << line2 << endl;
-        getline(input2, line2);
+        hasLine2 = static_cast<bool>(getline(input2, line2));
     }
     
     input1.close();
